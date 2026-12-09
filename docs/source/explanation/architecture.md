@@ -71,6 +71,8 @@ Elements expose attributes that can be read and written with `get()` and `set()`
 - `strength`: the value in physics units (for example `1/m` for a quadrupole),
 - `hardware`: the value in hardware units (for example `A` for a power-supply current).
 
+Values are read and written in the same units in every control mode, see [Units](units.md).
+
 The conversion between the two is done by the *magnet model* given in the configuration (for example `IdentityMagnetModel` or `LinearMagnetModel`). A BPM provides `position` (horizontal and vertical), `h`, `v`, `offset` and `tilt`. Arrays of magnets or BPMs expose the same attributes, with one value per element.
 
 Using explicit `get()` and `set()` methods instead of plain assignment is a deliberate choice: `quad.strenght.set(0.5)` (note the typo) raises an error, whereas an assignment `quad.strenght = 0.5` would silently create a new Python attribute and leave the magnet unchanged.

@@ -97,7 +97,7 @@ If you only want to use the simulator, you can leave out `controls` entirely.
 
 ### 3. The Devices
 
-Add the elements of the machine in `devices`. For a magnet, the `model` argument is an object (the magnet model, which also handles the unit conversion), so it is written as a nested item.
+Add the elements of the machine in `devices`. For a magnet, the `model` argument is an object (the magnet model, which also handles the [unit conversion](../../explanation/units.md)), so it is written as a nested item.
 
 The strings given to `physics`, `x_pos` and `y_pos` are keys looked up in the catalog of the control system.
 

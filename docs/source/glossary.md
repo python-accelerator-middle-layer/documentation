@@ -23,6 +23,9 @@ Backend
 Catalog
 : The backend-specific description of how a key used in the configuration maps to a signal of the control system. See [Control System Catalogs](./explanation/catalog.md).
 
+Units
+: pyAML reads and writes values in SI units (energy in eV) in every control mode, and converts the values of the control system from their own units. See [Units](./explanation/units.md).
+
 Virtual accelerator
 : A simulated machine exposed through a real control system (for example TANGO devices backed by a simulation), so that it can be used exactly like the real machine.
 

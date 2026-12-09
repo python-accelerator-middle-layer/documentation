@@ -73,6 +73,8 @@ entries:
       unit: 1/m
 ```
 
+The `unit` field is the unit used by the control system for this device. pyAML converts the values to its own units, see [Units](units.md).
+
 The static catalog for `tango-pyaml` uses the corresponding classes for that package:
 - `tango.pyaml.static_catalog.StaticCatalog`
 - `tango.pyaml.static_catalog_entry.StaticCatalogEntry`
