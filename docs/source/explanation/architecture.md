@@ -64,6 +64,8 @@ qf_live = accelerator.live.magnet.get("QF_001")      # connected to the control 
 qf_design = accelerator.design.magnet.get("QF_001")  # connected to the pyAT lattice
 ```
 
+Each type of element has its own accessor (`magnet`, `combined_function_magnet`, `diagnostic.bpm`, ...), where `get()` returns one element and `get_array()` an array. See [Get an Element or an Array](../how-to/access-elements/get-element-or-array.md).
+
 ### Attributes
 
 Elements expose attributes that can be read and written with `get()` and `set()`. For example a magnet has:
@@ -109,6 +111,8 @@ The accelerator provides a `yellow_pages` object listing everything that is conf
 ```python
 print(accelerator.yellow_pages)
 ```
+
+See [Find What Is Configured](../how-to/access-elements/find-configured-elements.md).
 
 ## Where the Configuration Fits
 

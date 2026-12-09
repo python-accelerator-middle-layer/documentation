@@ -31,6 +31,16 @@ configuration/tools/index
 
 ```{toctree}
 :maxdepth: 1
+:caption: Access Elements
+
+access-elements/find-configured-elements
+access-elements/get-element-or-array
+access-elements/select-with-patterns
+access-elements/combine-filter-arrays
+```
+
+```{toctree}
+:maxdepth: 1
 :caption: Virtual Accelerator
 
 virtual-accelerator/apptainer
