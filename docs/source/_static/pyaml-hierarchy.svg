@@ -45,8 +45,8 @@
 
   <rect class="box arr" x="40" y="218" width="250" height="68"/>
   <text class="t b" x="165" y="241" text-anchor="middle">Arrays</text>
-  <text class="t m" x="165" y="260" text-anchor="middle">magnets.get("QForTune")</text>
-  <text class="t m" x="165" y="277" text-anchor="middle">bpms.get("BPM")</text>
+  <text class="t m" x="165" y="260" text-anchor="middle">magnet.get_array("QForTune")</text>
+  <text class="t m" x="165" y="277" text-anchor="middle">bpm.get_array("BPM")</text>
 
   <rect class="box el" x="305" y="218" width="250" height="68"/>
   <text class="t b" x="430" y="241" text-anchor="middle">Elements</text>
@@ -67,7 +67,7 @@
   <rect class="box att" x="180" y="326" width="500" height="76"/>
   <text class="t b" x="430" y="349" text-anchor="middle">Attributes</text>
   <text class="t m" x="430" y="369" text-anchor="middle">.strength (physics units) · .hardware (hardware units)</text>
-  <text class="t m" x="430" y="388" text-anchor="middle">.positions · .get() · .set(value)</text>
+  <text class="t m" x="430" y="388" text-anchor="middle">.position · .get() · .set(value)</text>
 
   <!-- Backends -->
   <line class="ln" x1="300" y1="402" x2="215" y2="436"/>
