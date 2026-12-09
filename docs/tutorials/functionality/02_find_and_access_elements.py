@@ -25,47 +25,19 @@ how to read and set their attributes and units.
 """
 
 # %%
-# Arrays
-# ------
+# Key Concepts
+# ------------
 #
-# An **array** is a named group of elements. Arrays are declared in the ``arrays`` section of
-# the configuration, with a class, a name and the list of their elements. For example, the
-# ``fodo_1gev_6d`` test lattice used in this tutorial defines (shortened):
+# This tutorial uses two kinds of objects:
 #
-# .. code-block:: yaml
+# - an **element** is one object of the machine, such as a magnet or a BPM,
+# - an **array** is a named group of elements declared in the configuration, for example
+#   ``QForTune`` (the quadrupoles used for tune correction) or ``Cell1`` (all the elements of
+#   the first cell). An array has a type, such as ``MagnetArray`` or ``BPMArray``, and reads or
+#   sets all its elements in one call.
 #
-#    arrays:
-#      - class: pyaml.arrays.magnet.Magnet
-#        name: QForTune
-#        elements: [QF_001, QF_002, ..., QD_016]
-#      - class: pyaml.arrays.bpm.BPM
-#        name: BPM
-#        elements: [BPM_001, BPM_002, ..., BPM_016]
-#      - class: pyaml.arrays.element.Element
-#        name: Cell1
-#        elements: [QF_001, SF_001, QD_001, SD_001, BPM_001, COR_001]
-#
-# The class of the array sets what it contains and what can be done with it:
-#
-# - ``pyaml.arrays.magnet.Magnet`` gives a ``MagnetArray``, with the ``strength`` and
-#   ``hardware`` of all its magnets,
-# - ``pyaml.arrays.bpm.BPM`` gives a ``BPMArray``, with the ``position`` (or ``h`` and ``v``)
-#   of all its BPMs,
-# - ``pyaml.arrays.element.Element`` gives an ``ElementArray``, which can hold any element,
-#   for example all the elements of one cell.
-#
-# Arrays are useful for two reasons:
-#
-# - **One call for many elements**: reading or setting an array acts on all its elements at
-#   once. When the backend supports it, the requests are grouped, for example ``pyaml-cs-oa``
-#   sends them concurrently and the simulator computes the closed orbit once for all the BPMs.
-# - **Tools refer to arrays by name**: a tuning tool is configured with the names of the arrays
-#   it acts on. For example, the tune correction of the test lattice uses
-#   ``quad_array_name: QForTune``.
-#
-# Like the elements, the arrays exist in every control mode, and an element can belong to
-# several arrays: ``QF_001`` is in ``QForTune`` and in ``Cell1``. Arrays can also be created
-# on the fly by selecting or combining elements, as shown below. Such arrays have no name.
+# Elements and arrays exist in every control mode. See
+# :doc:`Arrays <../../explanation/arrays>` for more details.
 
 # %%
 # What Does the Accelerator Contain?

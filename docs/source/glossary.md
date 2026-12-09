@@ -12,7 +12,7 @@ Element
 : A single object of the accelerator that can be read or set: a magnet, a BPM, an RF plant, a tune monitor, ...
 
 Array
-: A named group of elements, for example all BPMs or all the quadrupoles used for tune correction, that can be read or set in one call.
+: A named group of elements, for example all BPMs or all the quadrupoles used for tune correction, that can be read or set in one call. See [Arrays](./explanation/arrays.md).
 
 Tuning tool
 : A high-level measurement or correction tool (tune correction, orbit correction, response matrix measurement, ...) configured like any other device.

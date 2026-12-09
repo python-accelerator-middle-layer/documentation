@@ -91,7 +91,7 @@ quads.strength.set(k * 1.001)
 orbit = accelerator.design.diagnostic.bpm.get_array("BPM").position.get()
 ```
 
-Arrays are also how high-level tools know which elements to use: a tune correction tool, for example, is configured with the *name* of the quadrupole array it should act on.
+Arrays are also how high-level tools know which elements to use: a tune correction tool, for example, is configured with the *name* of the quadrupole array it should act on. See [Arrays](arrays.md).
 
 ### Tuning Tools
 
