@@ -71,7 +71,7 @@ Elements expose attributes that can be read and written with `get()` and `set()`
 - `strength`: the value in physics units (for example `1/m` for a quadrupole),
 - `hardware`: the value in hardware units (for example `A` for a power-supply current).
 
-The conversion between the two is done by the *magnet model* given in the configuration (for example `IdentityMagnetModel` or `LinearMagnetModel`). A BPM provides `positions`, `offset` and `tilt`.
+The conversion between the two is done by the *magnet model* given in the configuration (for example `IdentityMagnetModel` or `LinearMagnetModel`). A BPM provides `position` (horizontal and vertical), `h`, `v`, `offset` and `tilt`. Arrays of magnets or BPMs expose the same attributes, with one value per element.
 
 Using explicit `get()` and `set()` methods instead of plain assignment is a deliberate choice: `quad.strenght.set(0.5)` (note the typo) raises an error, whereas an assignment `quad.strenght = 0.5` would silently create a new Python attribute and leave the magnet unchanged.
 
@@ -80,11 +80,11 @@ Using explicit `get()` and `set()` methods instead of plain assignment is a deli
 Arrays are named groups of elements, declared in the `arrays` section of the configuration. They allow reading or setting all elements of a group in a single call. When the backend supports it, the individual requests are grouped (for example `pyaml-cs-oa` sends them concurrently, and the simulator computes the closed orbit once for all the BPMs of an array):
 
 ```python
-quads = accelerator.design.magnets.get("QForTune")
-k = quads.strengths.get()     # numpy array, one value per magnet
-quads.strengths.set(k * 1.001)
+quads = accelerator.design.magnet.get_array("QForTune")
+k = quads.strength.get()     # numpy array, one value per magnet
+quads.strength.set(k * 1.001)
 
-orbit = accelerator.design.diagnostic.bpms.get("BPM").positions.get()
+orbit = accelerator.design.diagnostic.bpm.get_array("BPM").position.get()
 ```
 
 Arrays are also how high-level tools know which elements to use: a tune correction tool, for example, is configured with the *name* of the quadrupole array it should act on.

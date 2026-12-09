@@ -73,16 +73,16 @@ Different modes can also be used side by side, for example to compare the measur
 
 ```python
 delta = (
-    accelerator.live.diagnostic.bpms.get("BPM").positions.get()
-    - accelerator.design.diagnostic.bpms.get("BPM").positions.get()
+    accelerator.live.diagnostic.bpm.get_array("BPM").position.get()
+    - accelerator.design.diagnostic.bpm.get_array("BPM").position.get()
 )
 ```
 
 or to copy the corrector settings of the machine into the model:
 
 ```python
-hcorr = accelerator.live.magnets.get("HCorr").strengths.get()
-accelerator.design.magnets.get("HCorr").strengths.set(hcorr)
+hcorr = accelerator.live.magnet.get_array("HCorr").strength.get()
+accelerator.design.magnet.get_array("HCorr").strength.set(hcorr)
 ```
 
 ## Planned Control Modes

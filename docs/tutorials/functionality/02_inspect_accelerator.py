@@ -99,7 +99,7 @@ print(qfortune.keys())
 # %%
 # The object of a given mode is the same as the one reached through the control mode itself:
 
-print(qfortune["design"] is accelerator.design.magnets.get("QForTune"))
+print(qfortune["design"] is accelerator.design.magnet.get_array("QForTune"))
 
 # %%
 # Search Element Names
