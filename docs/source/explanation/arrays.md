@@ -43,10 +43,10 @@ The class of the array sets which elements it can contain and which attributes i
 | --- | --- | --- | --- |
 | `pyaml.arrays.magnet.Magnet` | `MagnetArray` | magnets | `strength`, `hardware` |
 | `pyaml.arrays.bpm.BPM` | `BPMArray` | BPMs | `position`, `h`, `v`, `offset`, `tilt` |
-| `pyaml.arrays.cfm_magnet.CombinedFunctionMagnet` | `CombinedFunctionMagnetArray` | combined-function magnets | `strength`, `hardware`, with one value per multipole, magnet after magnet |
+| `pyaml.arrays.cfm_magnet.CombinedFunctionMagnet` | `CombinedFunctionMagnetArray` | [combined-function magnets](magnets.md#combined-function-magnets) | `strength`, `hardware`, with one value per multipole, magnet after magnet |
 | `pyaml.arrays.element.Element` | `ElementArray` | any element, for example all the elements of one cell | none in common |
 
-A family of magnets powered in series (a serialized magnet) listed in a magnet array counts as one magnet: its members are not added to the array, and one of its members cannot be excluded alone, since they are all driven by the same power supply.
+A family of [magnets powered in series](magnets.md#magnets-in-series) (a serialized magnet) listed in a magnet array counts as one magnet: its members are not added to the array, and one of its members cannot be excluded alone, since they are all driven by the same power supply.
 
 ## Reading and Setting an Array
 

@@ -18,7 +18,7 @@ pyAML uses SI units, like the [pyAT](https://atcollab.github.io/at/p/index.html)
 The units of a magnet are given by its *magnet model* in the configuration:
 
 - `strength` is in the `unit` of the model, for example `1/m` for a quadrupole or `1/m**2` for a sextupole,
-- `hardware` is in the `hardware_unit` of the model, for example `A` for a power-supply current (`LinearMagnetModel`).
+- `hardware` is in the `hardware_unit` of the model, for example `A` for a power-supply current (`LinearMagnetModel`). The conversion between the two is described in [Magnet Models](magnet-models.md).
 
 As a result, a value read in one control mode can be written in another one without any conversion, for example to copy the corrector settings of the machine into the simulator (see [Control Modes](control-modes.md)).
 

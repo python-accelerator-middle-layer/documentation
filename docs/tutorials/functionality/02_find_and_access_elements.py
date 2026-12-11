@@ -291,3 +291,10 @@ print(SR.rf.get("RF").frequency.get(quantity=True).to("MHz"))
 
 # %%
 # See :doc:`Units <../../explanation/units>` for more details.
+
+# %%
+# Next Steps
+# ----------
+#
+# :doc:`Magnets and Magnet Models <03_magnets_and_models>` explains how the strength of a magnet
+# is converted into the current of its power supply.

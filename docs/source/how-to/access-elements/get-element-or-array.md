@@ -20,8 +20,8 @@ Each type of element has one accessor, which returns typed objects:
 | Accessor | `get(name)` | `get_array(name)` |
 | --- | --- | --- |
 | `SR.magnet` | `Magnet` | `MagnetArray` |
-| `SR.combined_function_magnet` | `CombinedFunctionMagnet` | `CombinedFunctionMagnetArray` |
-| `SR.serialized_magnet` | `SerializedMagnets` | `MagnetArray` |
+| `SR.combined_function_magnet` | [`CombinedFunctionMagnet`](../../explanation/magnets.md#combined-function-magnets) | `CombinedFunctionMagnetArray` |
+| `SR.serialized_magnet` | [`SerializedMagnets`](../../explanation/magnets.md#magnets-in-series) | `MagnetArray` |
 | `SR.diagnostic.bpm` | `BPM` | `BPMArray` |
 | `SR.diagnostic` | diagnostic (for example `BetatronTuneMonitor`) | `get_array()`: `ElementArray` of all diagnostics |
 | `SR.tool` | tuning tool (for example `Tune`) | `get_array()`: `ElementArray` of all tools |

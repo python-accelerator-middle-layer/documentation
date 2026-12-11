@@ -14,6 +14,15 @@ Element
 Array
 : A named group of elements, for example all BPMs or all the quadrupoles used for tune correction, that can be read or set in one call. See [Arrays](./explanation/arrays.md).
 
+Magnet model
+: The object of a magnet which converts its `hardware` value (the current of its power supply) into its `strength` (the integrated strength of the multipole), using a calibration factor or an excitation curve and the beam energy. See [Magnet Models](./explanation/magnet-models.md).
+
+Combined-function magnet
+: A magnet of the lattice with several multipoles (for example a sextupole with corrector coils) whose currents are converted together. Each multipole is also available as a *virtual magnet*. See [Magnets](./explanation/magnets.md#combined-function-magnets).
+
+Serialized magnets
+: Several magnets of the lattice powered in series by one power supply, declared as one family with a single degree of freedom. See [Magnets](./explanation/magnets.md#magnets-in-series).
+
 Tuning tool
 : A high-level measurement or correction tool (tune correction, orbit correction, response matrix measurement, ...) configured like any other device.
 
