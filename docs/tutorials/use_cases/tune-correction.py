@@ -91,7 +91,7 @@ print(f"Current tune: {tune_monitor.tune.get()}")
 
 
 # %%
-qcorrectors = SR.magnets.get("QForTune")
+qcorrectors = SR.magnet.get_array("QForTune")
 first_q = qcorrectors[0]
 
 print(f"The ring has {len(qcorrectors)} quadrupolar correctors. First corrector: {first_q.get_name()}")

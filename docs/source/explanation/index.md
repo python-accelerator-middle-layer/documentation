@@ -7,7 +7,11 @@ Here you can find explanations of the concepts, design decisions, and underlying
 
 about
 architecture
+arrays
+magnets
+magnet-models
 control-modes
+units
 configuration
 schema_and_validation
 catalog

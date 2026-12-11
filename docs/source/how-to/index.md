@@ -22,11 +22,22 @@ installation/developer-installation
 :caption: Configuration
 
 configuration/create-configuration
+configuration/configure-magnets
 configuration/use-templates
 configuration/use-schema-registry
 configuration/validate-configuration
 configuration/generate-json-schema
 configuration/tools/index
+```
+
+```{toctree}
+:maxdepth: 1
+:caption: Access Elements
+
+access-elements/find-configured-elements
+access-elements/get-element-or-array
+access-elements/select-with-patterns
+access-elements/combine-filter-arrays
 ```
 
 ```{toctree}
