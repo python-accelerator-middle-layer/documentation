@@ -73,6 +73,12 @@ docs/_build/
 docs/source/sg_execution_times.rst
 docs/source/tutorials/
 
+# Files written by the tutorials and notebooks when the documentation is built
+docs/tutorials/use_cases/orm.json
+docs/tutorials/use_cases/orm.yaml
+docs/tutorials/use_cases/trm.json
+docs/source/how-to/configuration/quadrupole-schema.json
+
 # PyBuilder
 .pybuilder/
 target/

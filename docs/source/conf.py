@@ -1,4 +1,10 @@
+import sys
+from pathlib import Path
+
 from sphinx_gallery.sorting import FileNameSortKey
+
+# Local helpers (sphinx-gallery reset functions)
+sys.path.insert(0, str(Path(__file__).parent / "_ext"))
 
 # Configuration file for the Sphinx documentation builder.
 #
@@ -35,6 +41,8 @@ myst_enable_extensions = [
 myst_heading_anchors = 3
 
 sphinx_gallery_conf = {
+    "reset_modules": ("matplotlib", "gallery_reset.reset_pyaml_registry"),
+    "reset_modules_order": "before",
     "examples_dirs": ["../tutorials"],
     "gallery_dirs": ["tutorials"],
     "filename_pattern": r"\.py$",
