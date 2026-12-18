@@ -36,11 +36,11 @@ energy: 1.0e9
 simulators:
   - class: pyaml.lattice.simulator.Simulator
     name: design
-    lattice: ${path:sr_lattice.json}
+    lattice: $path(sr_lattice.json)
 controls:
   - class: pyaml_cs_oa.controlsystem.OphydAsyncControlSystem
     name: live
-    catalog: catalog.yaml
+    catalog: $include(catalog.yaml)
 devices:
   # ... magnets, BPMs, tuning tools
 ```

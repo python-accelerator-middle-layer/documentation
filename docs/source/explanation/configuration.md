@@ -105,24 +105,38 @@ Absolute paths are normalized and used directly.
 Resolvers can be used in the configuration to let a value refer to information which is supplied when the configuration is loaded, for example an environment variable or another configuration file. A resolver expression has the following form:
 
 ```yaml
-${resolver:payload}
+$resolver(payload)
 ```
 
-The part before the first colon selects the resolver whereas the part after is passed to that resolver. Expressions are expanded recursively in mappings and lists.
+The name selects the resolver whereas the payload in parentheses is passed to that resolver. Expressions are expanded recursively in mappings and lists.
+
+A resolver expression which makes up the whole value returns the resolver's result directly, which may be of any type, including dictionaries and lists. Scalar results can also be interpolated into a larger string, for example:
+
+```yaml
+url: "http://$env(HOST):$env(PORT)"
+```
+
+```{warning}
+Parentheses in resolver payloads and surrounding text must be balanced. Unmatched parentheses raise an error before resolution. There is no quoting or escaping mechanism, so filenames with unmatched literal parentheses are not supported:
+```
+
+```yaml
+lattice: $path(data/run(1).mat)
+```
 
 The following built-in resolvers are available:
 
 | Resolver | Type | Description |
 | --- | --- | --- |
-| `env` | Environment variable | The value of the named environment variable. An error is raised if it is not set. |
-| `path` | A file or directory path | The absolute, normalized path, resolved relative to pyAML's configuration root. The target is not loaded as part of loading the configuration. |
-| `file` | A YAML, YML, or JSON file path | The path to a file which should be loaded and expanded into the configuration as part of loading it. Relative paths use the configuration root. |
-| `template` | A template name and positional arguments | `${template:NAME,ARG1,ARG2}` inserts a copy of a registered template with its parameters substituted. |
+| `env` | Environment variable | `$env(NAME)` is the value of the named environment variable. An error is raised if it is not set. |
+| `path` | A file or directory path | `$path(filename)` is the absolute, normalized path, resolved relative to pyAML's configuration root. The target is not loaded as part of loading the configuration. |
+| `include` | A YAML, YML, or JSON file path | `$include(filename)` loads the file and expands its content into the configuration as part of loading it. Relative paths use the configuration root. When used as an item in a list and the file contains a list, its items are spliced into the list. |
+| `template` | A template name and positional arguments | `$template(NAME,ARG1,ARG2)` inserts a copy of a registered template with its parameters substituted. |
 
-Configuration files can also be included without an explicit `file` expression. A string ending in `.yaml`, `.yml`, or `.json` is loaded automatically for convenience. This makes it easy to split the configuration into several files if one wishes.
+Configuration files are only included through the explicit `$include(...)` resolver.
 
-```{warning}
-If you include a `.yaml`, `.yml`, or `.json` in the configuration file which you do not want to be loaded and expanded into the configuration (for example a lattice in JSON format), remember to put `${path:filename}` or you will get an error when loading the configuration.
+```{note}
+If a `.yaml`, `.yml`, or `.json` file is used as a plain value (for example a lattice in JSON format), the value is passed to the constructor as a string. To turn it into an absolute path without loading it, use `$path(filename)`.
 ```
 
 ## Configuration Templates

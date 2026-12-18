@@ -190,7 +190,7 @@ help(Quadrupole)
 # :doc:`Create and Load Configuration <../../how-to/configuration/create-configuration>`.
 #
 # The file below describes the same accelerator as in approach 1. The main difference is
-# that the lattice path is given by an environment variable, using the ``${env:NAME}`` syntax.
+# that the lattice path is given by an environment variable, using the ``$env(NAME)`` syntax.
 # It could also be written directly as an absolute path, or relative to a root directory.
 
 configuration = """\
@@ -201,7 +201,7 @@ energy: 1.0e9
 simulators:
   - class: pyaml.lattice.simulator.Simulator
     name: design
-    lattice: ${env:PYAML_TEST_LATTICE}
+    lattice: $env(PYAML_TEST_LATTICE)
 devices:
   - class: pyaml.magnet.quadrupole.Quadrupole
     name: QF_001

@@ -31,8 +31,8 @@ templates:
         unit: 1/m
         physics: "domain/family/{catalog_key}/strength"
 devices:
-  - ${template:quadrupole,QF_001,QF.01}
-  - ${template:quadrupole,QD_001,QD.01}
+  - $template(quadrupole,QF_001,QF.01)
+  - $template(quadrupole,QD_001,QD.01)
 ```
 
 Each template has a unique `name`, an ordered list of `parameters`, and a `config` body. 
@@ -41,7 +41,7 @@ Each template has a unique `name`, an ordered list of `parameters`, and a `confi
 Unquoted braces can be interpreted as YAML syntax. For example, `name: {name}` creates a mapping with the key `name` and a null value, rather than the string placeholder intended for substitution. You can write `name: "{name}"` instead. Always quote strings containing substitution placeholders to avoid mistakes.
 ```
 
-Each `${template:NAME,args}` call inserts a copy of the body with its placeholders replaced. Here, the first argument sets the device name and the second supplies the non-repeatable part of the catalog key prefix. The result is two quadrupoles, `QF_001` and `QD_001`, with their own model configurations.
+Each `$template(NAME,args)` call inserts a copy of the body with its placeholders replaced. Here, the first argument sets the device name and the second supplies the non-repeatable part of the catalog key prefix. The result is two quadrupoles, `QF_001` and `QD_001`, with their own model configurations.
 
 ## Example to run:
 
@@ -78,8 +78,8 @@ templates:
         unit: 1/m
         physics: "domain/family/{catalog_key}/strength"
 devices:
-  - ${template:quadrupole,QF_001,QF.01}
-  - ${template:quadrupole,QD_001,QD.01}
+  - $template(quadrupole,QF_001,QF.01)
+  - $template(quadrupole,QD_001,QD.01)
 """
 
 with TemporaryDirectory() as directory:
