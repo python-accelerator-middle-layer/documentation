@@ -5,7 +5,7 @@ energy: 1.0e9
 simulators:
   - class: pyaml.lattice.simulator.Simulator
     name: design
-    lattice: ${env:PYAML_TEST_LATTICE}
+    lattice: $env(PYAML_TEST_LATTICE)
 devices:
   - class: pyaml.magnet.quadrupole.Quadrupole
     name: QF_001

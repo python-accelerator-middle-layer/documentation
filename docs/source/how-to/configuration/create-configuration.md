@@ -73,13 +73,13 @@ energy: 1.0e9
 
 Add the control modes as lists in `simulators` and `controls`. Their `name` is also the name used to access them, for example `accelerator.design`, `accelerator.live` etc.
 
-A simulator needs the path to a lattice file. All [formats that can be loaded by pyAT](https://atcollab.github.io/at/p/api/at.load.html#module-at.load) works. If you use the JSON format, you need to use the `${path:...}` [resolver](../../explanation/configuration.md#resolvers) to avoid the lattice being loaded as if it was a configuration file.
+A simulator needs the path to a lattice file. All [formats that can be loaded by pyAT](https://atcollab.github.io/at/p/api/at.load.html#module-at.load) work. Relative paths are resolved against the [configuration root](../../explanation/configuration.md#configuration-root). You can also use the `$path(...)` [resolver](../../explanation/configuration.md#resolvers), which resolves the path relative to the configuration root when the configuration is loaded and does not load the file:
 
 ```yaml
 simulators:
   - class: pyaml.lattice.simulator.Simulator
     name: design
-    lattice: ${path:lattice.json}
+    lattice: $path(lattice.json)
 ```
 
 A control system is given by the class of the bindings you use. The arguments depend on the bindings and catalog type you decide to use. The catalog describes how the keys used by the devices map to control-system signals. See [Control System Catalogs](../../explanation/catalog.md) for the different types of catalogs.
@@ -152,7 +152,7 @@ energy: 1.0e9
 simulators:
   - class: pyaml.lattice.simulator.Simulator
     name: design
-    lattice: ${path:lattice.json}
+    lattice: $path(lattice.json)
 controls:
   - class: pyaml_cs_oa.controlsystem.OphydAsyncControlSystem
     name: live
@@ -188,7 +188,7 @@ arrays:
 
 ## Split the Configuration into Several Files
 
-For a real machine the configuration becomes long. When the configuration is loaded from a file, any string value ending with `.yaml`, `.yml` or `.json` is replaced by the content of that file. Inside a list, if the file contains a list, its items are added to the parent list. For example, move the quadrupoles to `devices/quadrupoles.yaml`:
+For a real machine the configuration becomes long. Use the `$include(...)` [resolver](../../explanation/configuration.md#resolvers) to load another YAML or JSON file and expand its content into the configuration. Inside a list, if the included file contains a list, its items are added to the parent list. For example, move the quadrupoles to `devices/quadrupoles.yaml`:
 
 ```yaml
 # devices/quadrupoles.yaml
@@ -207,11 +207,11 @@ and refer to it from the main file:
 
 ```yaml
 devices:
-  - devices/quadrupoles.yaml
+  - $include(devices/quadrupoles.yaml)
   # ...
 ```
 
-Values can also come from environment variables with `${env:NAME}`. See [Resolvers](../../explanation/configuration.md#resolvers) for all options.
+Values can also come from environment variables with `$env(NAME)`. See [Resolvers](../../explanation/configuration.md#resolvers) for all options.
 
 ## Reuse Configuration with Templates
 

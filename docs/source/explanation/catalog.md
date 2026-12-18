@@ -57,7 +57,7 @@ Example of configuration for static catalog:
 controls:
   - class: pyaml_cs_oa.controlsystem.OphydAsyncControlSystem
     name: live
-    catalog: fodo_1gev_6d_pyaml_catalogs-oa.yaml
+    catalog: $include(fodo_1gev_6d_pyaml_catalogs-oa.yaml)
 ```
 
 Example of a static catalog file for `pyaml-cs-oa` with a single entry:
@@ -80,4 +80,4 @@ The static catalog for `tango-pyaml` uses the corresponding classes for that pac
 - `tango.pyaml.static_catalog_entry.StaticCatalogEntry`
 - `tango.pyaml.attribute.Attribute`
 
-This format follows the same syntax as for the rest of the pyAML configuration since during the loading process the file is read and the content added to the rest of the pyAML configuration.
+This format follows the same syntax as for the rest of the pyAML configuration since the file is loaded with the `$include(...)` [resolver](configuration.md#resolvers) and its content is added to the rest of the pyAML configuration during loading.
